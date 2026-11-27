@@ -34,9 +34,9 @@ public class ControlAforo {
                     totalMovimientos++;
                 } else 
                     System.out.println("AVISO: No es posible introducir esta cantidad debido al aforo.");
-            } else {
+            } else if ( movimiento < 0 ) {
                 movimiento *= -1;
-                if ( movimiento < sumaPersonas  ) {
+                if ( movimiento <= sumaPersonas  ) {
                     sumaPersonas -= movimiento;
                     totalMovimientos++;
                 } else 
