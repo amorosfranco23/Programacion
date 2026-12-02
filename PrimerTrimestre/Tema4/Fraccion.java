@@ -12,14 +12,13 @@ public class Fraccion {
     int denominador;
 
     Fraccion ( int numerador, int denominador ) {
-        this.numerador = numerador;
-        this.denominador = denominador;
-
         if ( denominador == 0 ) {
             System.out.println("El denominador no puede sesr igual a cero.");
-            this.numerador = numerador;
-            this.denominador = 1;
+            return;
         }
+
+        this.numerador = numerador;
+        this.denominador = denominador;
     }
 
     int getNumerador () {
@@ -49,11 +48,17 @@ public class Fraccion {
     Fraccion sumar ( Fraccion otra) {
         int nuevoNum = ( this.numerador * otra.denominador ) + ( otra.numerador * this.denominador );
         int nuevoDen = ( this.denominador * otra.denominador );
-        return new Fraccion ( nuevoNum, nuevoDen );
+
+        Fraccion resultado = new Fraccion ( nuevoNum, nuevoDen );
+        resultado.simplificar();
+        return resultado;
     }
     Fraccion multiplicar ( Fraccion otra ) {
         int nuevoNum =  this.numerador * otra.numerador;
         int nuevoDen = this.denominador * otra.denominador;
-        return new Fraccion(nuevoNum, nuevoDen);
+        
+        Fraccion resultado = new Fraccion(nuevoNum, nuevoDen);
+        resultado.simplificar();
+        return resultado;
     }
 }
